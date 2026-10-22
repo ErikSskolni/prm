@@ -141,4 +141,24 @@ public class Drak {
             System.out.println("mrtvy drak uz nevzplane");
         }
     }
+
+    public void fireBreath(Drak enemy){
+        if(getHp() > 0) {
+            //drak zije
+            if (getMana() >= 7){
+                //zije a mam manu
+                System.out.println("plivu ohen");
+                //snizime manu plivacovi
+                setMana(getMana() - 7);
+                //snizime hp nepriteli
+                enemy.setHp(enemy.getHp() - 8);
+            } else {
+                //sice ziju ale nemam manu
+                System.out.println("nemam dostatek many");
+            }
+        } else {
+            //drak nezije
+            System.out.println("Mrtvy drak neplive ohen");
+        }
+    }
 }
